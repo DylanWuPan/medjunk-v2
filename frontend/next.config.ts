@@ -2,10 +2,12 @@ import type {NextConfig} from 'next'
 
 const nextConfig: NextConfig = {
   env: {
-    // Matches the behavior of `sanity dev` which sets styled-components to use the fastest way of inserting CSS rules in both dev and production. It's default behavior is to disable it in dev mode.
+    // Matches `sanity dev`: use the fastest styled-components CSS insertion in dev and prod.
     SC_DISABLE_SPEEDY: 'false',
   },
   images: {
+    formats: ['image/avif', 'image/webp'],
+    qualities: [60, 75],
     remotePatterns: [new URL('https://cdn.sanity.io/**')],
   },
 }

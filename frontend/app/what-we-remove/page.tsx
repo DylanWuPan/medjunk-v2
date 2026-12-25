@@ -1,121 +1,116 @@
 import Image from 'next/image'
+import Link from 'next/link'
 
+import CtaBand from '@/app/components/sections/CtaBand'
+import PageHeader from '@/app/components/sections/PageHeader'
+import {CheckIcon, PhoneIcon} from '@/app/components/ui/Icons'
 import {pageMetadata} from '@/app/lib/seo'
+import {business, services, telHref} from '@/app/lib/site'
 
 export const metadata = pageMetadata({
   title: 'What We Remove',
   description:
     'Medfield Junk removes furniture, mattresses, appliances, electronics, yard debris, construction debris, full cleanouts, and general clutter across Eastern Massachusetts.',
   path: '/what-we-remove',
-  image: '/images/furniture-2.jpg',
 })
 
 export default function WhatWeRemovePage() {
-  const sections = [
-    {
-      title: 'Furniture',
-      items:
-        'Sofas, sectionals, armchairs, recliners, dining tables, chairs, bed frames, dressers, desks, bookshelves, entertainment centers, and outdoor furniture.',
-      note: 'We happily disassemble as needed.',
-      image: '/images/furniture-2.jpg',
-    },
-    {
-      title: 'Mattresses & Box Springs',
-      items: 'All sizes and conditions of mattresses and box springs.',
-      note: 'Responsibly recycled through specialized facilities.',
-      image: '/images/mattress.jpg',
-    },
-    {
-      title: 'Appliances',
-      items: 'Refrigerators, washers, dryers, ovens, dishwashers, microwaves, AC units, and more.',
-      note: 'Handled safely, including refrigerants.',
-      image: '/images/appliances.PNG',
-    },
-    {
-      title: 'Electronics & TVs',
-      items: 'TVs, computers, printers, speakers, gaming systems, and e-waste.',
-      note: 'Disposed of responsibly through proper facilities.',
-      image: '/images/furniture.jpg',
-    },
-    {
-      title: 'Yard & Outdoor',
-      items: 'Lawn equipment, grills, trampolines, sheds, fencing, and yard debris.',
-      note: 'Seasonal cleanups available.',
-      image: '/images/yard.jpg',
-    },
-    {
-      title: 'Construction Debris',
-      items: 'Drywall, lumber, flooring, tile, insulation, fixtures, and renovation waste.',
-      note: 'Great for contractors and DIY projects.',
-      image: '/images/construction.jpeg',
-    },
-    {
-      title: 'Miscellaneous',
-      items: 'Boxes, clothing, books, décor, toys, and general clutter.',
-      note: 'We donate usable items whenever possible.',
-      image: '/images/furniture-3.jpg',
-    },
-    {
-      title: 'Full Cleanouts',
-      items: 'Bedrooms, basements, attics, garages, or entire homes.',
-      note: 'Handled with care and sensitivity.',
-      image: '/images/cleanout.jpg',
-    },
-  ]
-
   return (
-    <div className="px-6 py-16 max-w-6xl mx-auto">
-      {/* Header */}
-      <div className="text-center mb-16">
-        <h1 className="text-4xl sm:text-5xl font-bold mb-4">What We Remove</h1>
-        <p className="text-gray-600 max-w-2xl mx-auto text-md leading-relaxed sm:leading-loose">
-          We remove just about everything from homes, garages, basements, and estates. Not sure if
-          we take something? Call or text us at
-          <a
-            href="tel:16179229752"
-            className="font-semibold shadow rounded-full px-2 py-1 mx-2 inline-block hover:bg-gray-100 transition"
-          >
-            (617) 922 - 9752
-          </a>
-          — we’re happy to help.
-        </p>
-      </div>
+    <>
+      <PageHeader
+        eyebrow="Services"
+        title="What we remove"
+        lead={
+          <>
+            Just about everything from homes, garages, basements, and estates. Not sure if we take
+            something? Call or text{' '}
+            <a
+              href={telHref}
+              className="font-semibold text-brand-dark underline-offset-4 hover:underline"
+            >
+              {business.phoneDisplay}
+            </a>
+            . We’re happy to help.
+          </>
+        }
+        crumbs={[{name: 'What We Remove', path: '/what-we-remove'}]}
+      >
+        <ul className="flex flex-wrap gap-2">
+          {services.map((s) => (
+            <li key={s.slug}>
+              <a
+                href={`#${s.slug}`}
+                className="inline-block rounded-full bg-white px-4 py-2 text-sm font-medium text-forest shadow-card transition-all duration-500 ease-smooth hover:-translate-y-0.5 hover:bg-forest hover:text-white"
+              >
+                {s.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </PageHeader>
 
-      {/* Sections */}
-      <div className="space-y-20">
-        {sections.map((section, index) => (
-          <div
-            key={index}
-            className={`flex flex-col md:flex-row items-center gap-8 ${
-              index % 2 === 1 ? 'md:flex-row-reverse' : ''
-            }`}
-          >
-            {/* Image */}
-            <div className="w-full md:w-1/2">
-              <div className="w-full h-64 bg-gray-200 rounded-2xl overflow-hidden shadow-xl">
-                {/* Replace src with real images */}
+      <div className="container space-y-20 py-16 md:space-y-28 md:py-24">
+        {services.map((s, i) => {
+          const flip = i % 2 === 1
+          return (
+            <section
+              key={s.slug}
+              id={s.slug}
+              className="grid scroll-mt-28 items-center gap-8 md:grid-cols-2 md:gap-14"
+            >
+              <div
+                data-reveal={flip ? 'right' : 'left'}
+                className={`relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-lift ${flip ? 'md:order-2' : ''}`}
+              >
                 <Image
-                  src={section.image}
-                  alt={section.title}
-                  width={2000}
-                  height={2000}
-                  className="w-full h-full object-cover"
+                  src={s.image}
+                  alt={`${s.title} removal by Medfield Junk`}
+                  fill
+                  sizes="(min-width: 768px) 45vw, 100vw"
+                  placeholder="blur"
+                  className="object-cover transition-transform duration-700 ease-out-expo hover:scale-105"
                 />
               </div>
-            </div>
-
-            {/* Text */}
-            <div className="w-full md:w-1/2">
-              <h2 className="text-2xl font-semibold mb-3">
-                <span aria-hidden="true">✓ </span>
-                {section.title}
-              </h2>
-              <p className="text-gray-700 mb-2">{section.items}</p>
-              <p className="text-sm text-gray-500">{section.note}</p>
-            </div>
-          </div>
-        ))}
+              <div data-reveal style={{'--d': '120ms'} as React.CSSProperties}>
+                <span className="font-display text-sm font-bold text-brand">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <h2 className="mt-2 text-3xl font-bold text-forest sm:text-4xl">
+                  {s.title} removal
+                </h2>
+                <p className="mt-4 text-lg leading-relaxed text-forest/75">{s.items}</p>
+                <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand-light px-4 py-2 text-sm font-semibold text-brand-dark">
+                  <CheckIcon className="size-4" strokeWidth={3} /> {s.note}
+                </p>
+              </div>
+            </section>
+          )
+        })}
       </div>
-    </div>
+
+      <section className="container">
+        <div
+          data-reveal
+          className="flex flex-col items-center gap-4 rounded-3xl bg-white p-8 text-center shadow-card md:flex-row md:justify-between md:text-left"
+        >
+          <div>
+            <h2 className="text-2xl font-bold text-forest">Don’t see your item?</h2>
+            <p className="mt-1 text-forest/70">
+              Hot tubs, pianos, exercise equipment… ask us. The answer is usually yes.
+            </p>
+          </div>
+          <div className="flex gap-3">
+            <a href={telHref} className="btn btn-light">
+              <PhoneIcon className="size-4" /> Call us
+            </a>
+            <Link href="/free-quote" className="btn btn-primary">
+              Free Quote
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <CtaBand />
+    </>
   )
 }

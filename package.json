@@ -1,18 +1,7 @@
 {
   "name": "medfield-junk",
-  "description": "Next.js + Sanity: A Powerful Website Starter with Real-time Visual Editing",
-  "keywords": [
-    "Sanity",
-    "Next.js",
-    "Headless CMS",
-    "Visual Editing",
-    "Live Content API (LCAPI)",
-    "Real-time"
-  ],
-  "homepage": "https://github.com/sanity-io/sanity-template-nextjs-clean#readme",
-  "bugs": {
-    "url": "https://github.com/sanity-io/sanity-template-nextjs-clean/issues"
-  },
+  "private": true,
+  "description": "Medfield Junk website: Next.js frontend + Sanity Studio",
   "workspaces": [
     "studio",
     "frontend"
@@ -22,7 +11,6 @@
     "dev:next": "npm run dev --workspace=frontend",
     "dev:studio-serve": "npm run dev --workspace=studio",
     "format": "prettier --cache --write .",
-    "import-sample-data": "cd studio && sanity dataset import sample-data.tar.gz --replace",
     "schema:extract": "cd studio && sanity schema extract --enforce-required-fields --path ../schema.json"
   },
   "prettier": "@sanity/prettier-config",
@@ -30,11 +18,5 @@
     "@sanity/prettier-config": "^2.0.2",
     "npm-run-all2": "^5.0.2",
     "prettier": "^3.7.3"
-  },
-  "dependencies": {
-    "@google-cloud/recaptcha-enterprise": "^6.4.0",
-    "@juggle/resize-observer": "^3.4.0",
-    "@vercel/analytics": "^2.0.1",
-    "resend": "^6.10.0"
   }
 }

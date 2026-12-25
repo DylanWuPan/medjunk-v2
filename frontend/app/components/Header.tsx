@@ -1,192 +1,158 @@
 'use client'
 
-import Link from 'next/link'
-import {useState} from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
+import {usePathname} from 'next/navigation'
+import {useEffect, useState} from 'react'
+
+import {ArrowRightIcon, PhoneIcon} from '@/app/components/ui/Icons'
+import {business, navLinks, telHref} from '@/app/lib/site'
+import logo from '@/public/images/logo.jpg'
 
 export default function Header() {
-  const [menuOpen, setMenuOpen] = useState(false)
+  const pathname = usePathname()
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, {passive: true})
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  // Close the mobile menu on navigation.
+  const [prevPath, setPrevPath] = useState(pathname)
+  if (prevPath !== pathname) {
+    setPrevPath(pathname)
+    setOpen(false)
+  }
+
+  // Lock page scroll while the menu is open.
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [open])
+
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
+  // Transparent at the top of every page; page intros sit behind it.
 
   return (
-    <header className="fixed z-50 h-25 md:h-25 inset-0 bg-brand/20 flex items-center backdrop-blur-xl">
-      <div className="container py-6 px-2 sm:px-6">
-        <div className="flex items-center justify-between gap-5">
-          <Link className="flex items-center gap-2" href="/">
-            <Image
-              src="/images/icons/new-logo-white-square.jpeg"
-              alt="Medfield Junk home"
-              width={1000}
-              height={1000}
-              className="h-14 w-14 sm:h-20 sm:w-20 object-contain backdrop-blur-lg rounded-xl transition-transform duration-300 hover:scale-105"
-              priority
-            />
+    <header
+      className={`sticky top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500 ease-smooth ${
+        !scrolled && !open
+          ? 'bg-transparent'
+          : 'bg-cream/90 shadow-[0_1px_0_rgb(15_46_34/0.08),0_8px_24px_-16px_rgb(15_46_34/0.3)] backdrop-blur-lg'
+      }`}
+    >
+      <div className="container flex h-16 items-center justify-between gap-4 md:h-20">
+        <Link href="/" className="group flex items-center gap-3" aria-label="Medfield Junk home">
+          <Image
+            src={logo}
+            alt=""
+            width={48}
+            height={48}
+            priority
+            className="size-10 rounded-xl shadow-card transition-transform duration-500 ease-out-expo group-hover:-rotate-6 group-hover:scale-105 md:size-12"
+          />
+          <span className="font-display text-lg leading-none font-bold tracking-tight text-forest transition-colors duration-500 md:text-xl">
+            Medfield Junk
+            <span className="mt-1 block text-[0.65rem] font-semibold tracking-[0.2em] text-brand-dark uppercase transition-colors duration-500">
+              Junk Removal · MA
+            </span>
+          </span>
+        </Link>
+
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex items-center gap-1">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  aria-current={isActive(link.href) ? 'page' : undefined}
+                  className="group relative rounded-full px-3.5 py-2 text-[0.95rem] font-medium text-forest/80 transition-colors duration-300 hover:text-forest aria-[current=page]:text-forest"
+                >
+                  {link.label}
+                  <span className="absolute inset-x-3.5 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-brand transition-transform duration-300 ease-out-expo group-hover:scale-x-100 group-aria-[current=page]:scale-x-100" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <a
+            href={telHref}
+            className="hidden items-center gap-2 rounded-full px-3 py-2 font-semibold text-forest transition-colors duration-500 hover:text-brand-dark md:flex"
+          >
+            <PhoneIcon className="size-4" />
+            {business.phoneDisplay}
+          </a>
+          <Link href="/free-quote" className="btn btn-primary hidden px-5 py-2.5 sm:inline-flex">
+            Free Quote
           </Link>
-
-          <nav>
-            {/* Desktop Nav */}
-            <ul
-              role="list"
-              className="hidden md:flex items-center gap-4 md:gap-6 leading-5 text-xs sm:text-base tracking-tight"
-            >
-              <li>
-                <Link
-                  href="/"
-                  className="relative inline-block text-gray-900 transition-colors duration-200 hover:text-brand after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:bg-brand after:w-0 hover:after:w-full after:transition-all after:duration-300"
-                >
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/about"
-                  className="relative inline-block text-gray-900 transition-colors duration-200 hover:text-brand after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:bg-brand after:w-0 hover:after:w-full after:transition-all after:duration-300"
-                >
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/what-we-remove"
-                  className="relative inline-block text-gray-900 transition-colors duration-200 hover:text-brand after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:bg-brand after:w-0 hover:after:w-full after:transition-all after:duration-300"
-                >
-                  What We Remove
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/pricing"
-                  className="relative inline-block text-gray-900 transition-colors duration-200 hover:text-brand after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:bg-brand after:w-0 hover:after:w-full after:transition-all after:duration-300"
-                >
-                  Pricing
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  className="relative inline-block text-gray-900 transition-colors duration-200 hover:text-brand after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:bg-brand after:w-0 hover:after:w-full after:transition-all after:duration-300"
-                >
-                  Contact
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/faqs"
-                  className="relative inline-block text-gray-900 transition-colors duration-200 hover:text-brand after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:bg-brand after:w-0 hover:after:w-full after:transition-all after:duration-300"
-                >
-                  FAQs
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/blog"
-                  className="relative inline-block text-gray-900 transition-colors duration-200 hover:text-brand after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:bg-brand after:w-0 hover:after:w-full after:transition-all after:duration-300"
-                >
-                  Blog
-                </Link>
-              </li>
-
-              <li className="flex items-center sm:gap-4 md:gap-6">
-                <div className="hidden sm:block w-px h-6 bg-gray-900" />{' '}
-                <Link
-                  className="rounded-full flex gap-4 items-center bg-brand hover:bg-black focus:bg-black hover:scale-[1.03] active:scale-[0.98] py-2 px-4 justify-center sm:py-3 sm:px-6 text-white transition-all duration-300"
-                  href="/free-quote"
-                >
-                  <span className="whitespace-nowrap">Free Quote!</span>
-                </Link>
-              </li>
-            </ul>
-
-            {/* Mobile Controls */}
-            <div className="flex md:hidden items-center gap-3">
-              <Link
-                className="rounded-full bg-brand text-white px-3 py-2 text-md transition-all duration-300 hover:scale-[1.05] active:scale-[0.97]"
-                href="/free-quote"
-              >
-                Free Quote!
-              </Link>
-
-              <button
-                onClick={() => setMenuOpen(!menuOpen)}
-                className="p-2"
-                aria-label="Toggle navigation menu"
-                aria-controls="mobile-navigation"
-                aria-expanded={menuOpen}
-              >
-                <div
-                  className={`w-5 h-[2px] bg-black mb-1 transition-transform duration-300 ${menuOpen ? 'rotate-45 translate-y-[6px]' : ''}`}
-                ></div>
-                <div
-                  className={`w-5 h-[2px] bg-black mb-1 transition-opacity duration-300 ${menuOpen ? 'opacity-0' : 'opacity-100'}`}
-                ></div>
-                <div
-                  className={`w-5 h-[2px] bg-black transition-transform duration-300 ${menuOpen ? '-rotate-45 -translate-y-[6px]' : ''}`}
-                ></div>
-              </button>
-            </div>
-
-            {/* Mobile Dropdown */}
-            <div
-              id="mobile-navigation"
-              className={`absolute top-25 left-0 w-full flex flex-col gap-3 md:hidden z-50 p-4 transition-all duration-300 ease-out transform-gpu
-                ${
-                  menuOpen
-                    ? 'opacity-100 translate-y-0 pointer-events-auto'
-                    : 'opacity-0 -translate-y-3 pointer-events-none'
-                }
-              `}
-            >
-              <Link
-                href="/"
-                onClick={() => setMenuOpen(false)}
-                className="ml-auto bg-white/70 backdrop-blur-md border border-gray-100/60 shadow-sm rounded-xl px-4 py-2 text-gray-900 transition-all duration-300 ease-out transform-gpu origin-top hover:scale-[1.02] hover:-translate-y-0.5 active:scale-[0.98] hover:text-brand"
-              >
-                Home
-              </Link>
-              <Link
-                href="/about"
-                onClick={() => setMenuOpen(false)}
-                className="ml-auto bg-white/70 backdrop-blur-md border border-gray-100/60 shadow-sm rounded-xl px-4 py-2 text-gray-900 transition-all duration-300 ease-out transform-gpu origin-top hover:scale-[1.02] hover:-translate-y-0.5 active:scale-[0.98] hover:text-brand"
-              >
-                About
-              </Link>
-              <Link
-                href="/what-we-remove"
-                onClick={() => setMenuOpen(false)}
-                className="ml-auto bg-white/70 backdrop-blur-md border border-gray-100/60 shadow-sm rounded-xl px-4 py-2 text-gray-900 transition-all duration-300 ease-out transform-gpu origin-top hover:scale-[1.02] hover:-translate-y-0.5 active:scale-[0.98] hover:text-brand"
-              >
-                What We Remove
-              </Link>
-              <Link
-                href="/pricing"
-                onClick={() => setMenuOpen(false)}
-                className="ml-auto bg-white/70 backdrop-blur-md border border-gray-100/60 shadow-sm rounded-xl px-4 py-2 text-gray-900 transition-all duration-300 ease-out transform-gpu origin-top hover:scale-[1.02] hover:-translate-y-0.5 active:scale-[0.98] hover:text-brand"
-              >
-                Pricing
-              </Link>
-              <Link
-                href="/contact"
-                onClick={() => setMenuOpen(false)}
-                className="ml-auto bg-white/70 backdrop-blur-md border border-gray-100/60 shadow-sm rounded-xl px-4 py-2 text-gray-900 transition-all duration-300 ease-out transform-gpu origin-top hover:scale-[1.02] hover:-translate-y-0.5 active:scale-[0.98] hover:text-brand"
-              >
-                Contact
-              </Link>
-              <Link
-                href="/faqs"
-                onClick={() => setMenuOpen(false)}
-                className="ml-auto bg-white/70 backdrop-blur-md border border-gray-100/60 shadow-sm rounded-xl px-4 py-2 text-gray-900 transition-all duration-300 ease-out transform-gpu origin-top hover:scale-[1.02] hover:-translate-y-0.5 active:scale-[0.98] hover:text-brand"
-              >
-                FAQs
-              </Link>
-              <Link
-                href="/blog"
-                onClick={() => setMenuOpen(false)}
-                className="ml-auto bg-white/70 backdrop-blur-md border border-gray-100/60 shadow-sm rounded-xl px-4 py-2 text-gray-900 transition-all duration-300 ease-out transform-gpu origin-top hover:scale-[1.02] hover:-translate-y-0.5 active:scale-[0.98] hover:text-brand"
-              >
-                Blog
-              </Link>
-            </div>
-          </nav>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            className="relative grid size-11 place-items-center rounded-full text-forest transition-colors duration-500 hover:bg-forest/5 lg:hidden"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+          >
+            <span
+              className={`absolute h-0.5 w-5 rounded bg-current transition-transform duration-300 ${open ? 'rotate-45' : '-translate-y-1.5'}`}
+            />
+            <span
+              className={`absolute h-0.5 w-5 rounded bg-current transition-opacity duration-200 ${open ? 'opacity-0' : ''}`}
+            />
+            <span
+              className={`absolute h-0.5 w-5 rounded bg-current transition-transform duration-300 ${open ? '-rotate-45' : 'translate-y-1.5'}`}
+            />
+          </button>
         </div>
+      </div>
+
+      {/* Mobile menu */}
+      <div
+        id="mobile-menu"
+        className={`fixed inset-x-0 top-16 bottom-0 overflow-y-auto bg-cream transition-[opacity,visibility] duration-300 md:top-20 lg:hidden ${
+          open ? 'visible opacity-100' : 'invisible opacity-0'
+        }`}
+      >
+        <nav aria-label="Mobile" className="container flex min-h-full flex-col py-6">
+          <ul className="flex flex-col">
+            {[{href: '/', label: 'Home'}, ...navLinks, {href: '/blog', label: 'Blog'}].map(
+              (link, i) => (
+                <li
+                  key={link.href}
+                  className={`border-b border-forest/10 transition-all duration-500 ease-out-expo ${
+                    open ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
+                  }`}
+                  style={{transitionDelay: open ? `${60 + i * 40}ms` : '0ms'}}
+                >
+                  <Link
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    className="flex items-center justify-between py-4 font-display text-2xl font-semibold text-forest"
+                  >
+                    {link.label}
+                    <ArrowRightIcon className="size-5 text-brand" />
+                  </Link>
+                </li>
+              ),
+            )}
+          </ul>
+          <div className="mt-auto grid gap-3 pt-8">
+            <Link href="/free-quote" className="btn btn-primary py-4 text-lg">
+              Get a Free Quote
+            </Link>
+            <a href={telHref} className="btn btn-light py-4 text-lg">
+              <PhoneIcon className="size-5" /> Call {business.phoneDisplay}
+            </a>
+          </div>
+        </nav>
       </div>
     </header>
   )

@@ -6,7 +6,13 @@ const resend = new Resend(process.env.RESEND_API_KEY)
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json()
-    const {name, phone, email, zip, details, website} = body
+    const {website} = body
+    // Escape user input before it goes into the email HTML.
+    const name = escapeHtml(body.name)
+    const phone = escapeHtml(body.phone)
+    const email = escapeHtml(body.email)
+    const zip = escapeHtml(body.zip)
+    const details = escapeHtml(body.details).replace(/\n/g, '<br />')
 
     if (!name || !phone || !email) {
       return NextResponse.json({error: 'Missing required fields'}, {status: 400})
@@ -21,7 +27,7 @@ export async function POST(req: NextRequest) {
       from: 'MedJunk.com <quote-request@medjunk.com>',
       to: 'medfieldjunk@gmail.com',
       bcc: 'dylanpan56@gmail.com',
-      subject: `New Quote Request from ${name}`,
+      subject: `New Quote Request from ${String(body.name || '').slice(0, 80)}`,
       html: `
         <!DOCTYPE html>
         <html lang="en">
@@ -122,4 +128,13 @@ function field(_icon: string, label: string, value: string) {
       </p>
     </div>
   `
+}
+
+function escapeHtml(value: unknown) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
 }

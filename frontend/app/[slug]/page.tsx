@@ -1,101 +1,170 @@
 import type {Metadata} from 'next'
 import Image from 'next/image'
+import Link from 'next/link'
+import {notFound} from 'next/navigation'
 
 import PageBuilderPage from '@/app/components/PageBuilder'
-import {sanityFetch} from '@/sanity/lib/live'
-import {getPageQuery, pagesSlugs} from '@/sanity/lib/queries'
+import CtaBand from '@/app/components/sections/CtaBand'
+import HowItWorks from '@/app/components/sections/HowItWorks'
+import PageHeader from '@/app/components/sections/PageHeader'
+import Reviews from '@/app/components/sections/Reviews'
+import SectionHeading from '@/app/components/sections/SectionHeading'
+import ServicesGrid from '@/app/components/sections/ServicesGrid'
+import TownGrid from '@/app/components/sections/TownGrid'
+import JsonLd from '@/app/components/ui/JsonLd'
+import {CheckIcon, PhoneIcon} from '@/app/components/ui/Icons'
+import {pageMetadata, serviceJsonLd} from '@/app/lib/seo'
+import {business, telHref, townFromPageName} from '@/app/lib/site'
+import trailerImg from '@/public/images/trailer-fall.jpg'
 import {GetPageQueryResult} from '@/sanity.types'
-import {notFound} from 'next/navigation'
-import {absoluteUrl, defaultDescription, siteName} from '@/app/lib/seo'
+import {sanityFetch} from '@/sanity/lib/live'
+import {getPageQuery, pagesSlugs, townPagesQuery} from '@/sanity/lib/queries'
 
-type Props = {
-  params: Promise<{slug: string}>
-}
+type Props = {params: Promise<{slug: string}>}
 
-/**
- * Generate the static params for the page.
- * Learn more: https://nextjs.org/docs/app/api-reference/functions/generate-static-params
- */
 export async function generateStaticParams() {
-  const {data} = await sanityFetch({
-    query: pagesSlugs,
-    // // Use the published perspective in generateStaticParams
-    perspective: 'published',
-    stega: false,
-  })
+  const {data} = await sanityFetch({query: pagesSlugs, perspective: 'published', stega: false})
   return data
 }
 
-/**
- * Generate metadata for the page.
- * Learn more: https://nextjs.org/docs/app/api-reference/functions/generate-metadata#generatemetadata-function
- */
+function describe(page: NonNullable<GetPageQueryResult>, town: string) {
+  return (
+    page.subheading ||
+    `Fast, friendly junk removal in ${town}, MA. Furniture, appliances, mattresses, yard waste and full cleanouts with upfront per-item pricing from Medfield Junk.`
+  )
+}
+
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params
-  const {data: page} = await sanityFetch({
-    query: getPageQuery,
-    params,
-    // Metadata should never contain stega
-    stega: false,
+  const {data: page} = await sanityFetch({query: getPageQuery, params, stega: false})
+  if (!page) return {}
+  const town = townFromPageName(page.name)
+  return pageMetadata({
+    title: page.heading || `Junk Removal in ${town}, MA`,
+    description: describe(page, town),
+    path: `/${params.slug}`,
   })
-
-  return {
-    title: page?.name || page?.heading,
-    description: page?.subheading || page?.heading || defaultDescription,
-    alternates: {
-      canonical: absoluteUrl(`/${params.slug}`),
-    },
-    openGraph: {
-      title: page?.name || page?.heading || siteName,
-      description: page?.subheading || page?.heading || defaultDescription,
-      url: absoluteUrl(`/${params.slug}`),
-      siteName,
-      type: 'website',
-      images: [
-        {
-          url: absoluteUrl('/images/cover-photo-2.jpg'),
-          width: 1200,
-          height: 630,
-          alt: page?.heading || `${siteName} junk removal service`,
-        },
-      ],
-    },
-  } satisfies Metadata
 }
 
 export default async function Page(props: Props) {
   const params = await props.params
-  const [{data: page}] = await Promise.all([sanityFetch({query: getPageQuery, params})])
+  const [{data: page}, {data: towns}] = await Promise.all([
+    sanityFetch({query: getPageQuery, params}),
+    sanityFetch({query: townPagesQuery}),
+  ])
 
-  if (!page?._id) {
-    return notFound()
-  }
+  if (!page?._id) notFound()
+
+  const town = townFromPageName(page.name) || 'your town'
+  const path = `/${params.slug}`
+  const isTown = params.slug.endsWith('-junk-removal')
 
   return (
-    <div className="my-12 lg:my-24">
-      <div className="container">
-        <div className="pb-6 border-b border-gray-100 flex flex-col md:flex-row items-center justify-between gap-10">
-          {/* Text */}
-          <div className="flex-1">
-            <h1 className="text-4xl text-gray-900 sm:text-5xl lg:text-7xl">{page.heading}</h1>
-            <p className="mt-4 text-base lg:text-lg leading-relaxed text-gray-600 uppercase font-light">
-              {page.subheading}
-            </p>
-          </div>
+    <>
+      {isTown && <JsonLd data={serviceJsonLd({town, path})} />}
 
-          {/* Image */}
-          <div className="flex-1 flex justify-end">
-            <Image
-              src="/images/cover-photo-2.jpg"
-              alt={page.heading || `${page.name} service page`}
-              className="w-full max-w-md rounded-2xl object-cover"
-              width={2000}
-              height={2000}
-            />
+      <PageHeader
+        eyebrow={isTown ? `Serving ${town}, MA` : 'Medfield Junk'}
+        title={page.heading || page.name}
+        lead={describe(page, town)}
+        crumbs={
+          isTown
+            ? [
+                {name: 'Service Areas', path: '/#service-areas'},
+                {name: town, path},
+              ]
+            : [{name: page.name || page.heading || '', path}]
+        }
+      >
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <Link href="/free-quote" className="btn btn-primary">
+            Get a Free Quote
+          </Link>
+          <a href={telHref} className="btn btn-light">
+            <PhoneIcon className="size-4" /> {business.phoneDisplay}
+          </a>
+        </div>
+      </PageHeader>
+
+      <section className="container grid gap-12 py-16 md:py-24 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+        <div data-reveal>
+          <PageBuilderPage page={page} />
+        </div>
+        <aside data-reveal="right" className="lg:sticky lg:top-28 lg:self-start">
+          <div className="overflow-hidden rounded-[2rem] bg-white shadow-lift">
+            <div className="relative aspect-[4/3]">
+              <Image
+                src={trailerImg}
+                alt={`Medfield Junk truck and trailer ready for a job in ${town}`}
+                fill
+                sizes="(min-width: 1024px) 35vw, 100vw"
+                placeholder="blur"
+                className="object-cover"
+              />
+            </div>
+            <div className="p-6 sm:p-8">
+              <h2 className="text-2xl font-bold text-forest">Junk gone in {town}, fast</h2>
+              <ul className="mt-4 grid gap-2.5">
+                {[
+                  'Quotes within 24 hours',
+                  'Upfront, per-item pricing',
+                  'Same-week scheduling',
+                  'We donate & recycle',
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-2.5 text-forest/80">
+                    <CheckIcon className="size-4 text-brand" strokeWidth={3} /> {item}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6 grid gap-2.5">
+                <Link href="/free-quote" className="btn btn-primary">
+                  Get a Free Quote
+                </Link>
+                <a href={telHref} className="btn btn-light">
+                  <PhoneIcon className="size-4" /> Call or text
+                </a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section className="border-y border-forest/10 bg-sand/60 py-16 md:py-24">
+        <div className="container">
+          <SectionHeading
+            eyebrow="What we haul"
+            title={isTown ? `What we remove in ${town}` : 'What we remove'}
+          />
+          <div className="mt-12">
+            <ServicesGrid />
           </div>
         </div>
-      </div>
-      <PageBuilderPage page={page as GetPageQueryResult} />
-    </div>
+      </section>
+
+      <section className="container py-16 md:py-24">
+        <SectionHeading eyebrow="How it works" title="Booking takes two minutes" />
+        <div className="mt-14">
+          <HowItWorks />
+        </div>
+      </section>
+
+      <Reviews />
+
+      {towns.length > 1 && (
+        <section className="border-t border-forest/10 bg-sand/60 py-16 md:py-24">
+          <div className="container">
+            <SectionHeading
+              eyebrow="Nearby"
+              title={isTown ? `We also serve towns near ${town}` : 'Towns we serve'}
+            />
+            <div className="mx-auto mt-10 max-w-5xl">
+              <TownGrid towns={towns} currentSlug={params.slug} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      <CtaBand title={isTown ? `Need junk gone in ${town}?` : undefined} />
+    </>
   )
 }

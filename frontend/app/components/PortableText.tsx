@@ -102,7 +102,9 @@ export default function CustomPortableText({
   }
 
   return (
-    <div className={`prose-a:text-brand prose dark:prose-invert ${className}`}>
+    <div
+      className={`prose max-w-none text-forest/80 prose-headings:font-display prose-headings:text-forest prose-a:text-brand-dark prose-strong:text-forest dark:prose-invert ${className || ''}`}
+    >
       <PortableText components={components} value={value} />
     </div>
   )

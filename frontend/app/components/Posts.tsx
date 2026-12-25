@@ -1,101 +1,71 @@
 import Link from 'next/link'
 
-import {sanityFetch} from '@/sanity/lib/live'
-import {morePostsQuery, allPostsQuery} from '@/sanity/lib/queries'
-import {AllPostsQueryResult} from '@/sanity.types'
 import DateComponent from '@/app/components/Date'
-import OnBoarding from '@/app/components/Onboarding'
-import Avatar from '@/app/components/Avatar'
+import {ArrowRightIcon} from '@/app/components/ui/Icons'
+import {AllPostsQueryResult} from '@/sanity.types'
+import {sanityFetch} from '@/sanity/lib/live'
+import {allPostsQuery, morePostsQuery} from '@/sanity/lib/queries'
 import {dataAttr} from '@/sanity/lib/utils'
 
-const Post = ({post}: {post: AllPostsQueryResult[number]}) => {
-  const {_id, title, slug, excerpt, date, author} = post
+type Post = AllPostsQueryResult[number]
 
+function PostCard({post, index}: {post: Post; index: number}) {
+  const {_id, title, slug, excerpt, date} = post
   return (
     <article
+      data-reveal
+      style={{'--d': `${(index % 3) * 90}ms`} as React.CSSProperties}
       data-sanity={dataAttr({id: _id, type: 'post', path: 'title'}).toString()}
-      key={_id}
-      className="border border-gray-200 rounded-sm p-6 bg-gray-50 flex flex-col justify-between transition-colors hover:bg-white relative"
+      className="group relative flex flex-col rounded-3xl bg-white p-7 shadow-card lift"
     >
-      <Link className="hover:text-brand underline transition-colors" href={`/blog/${slug}`}>
-        <span className="absolute inset-0 z-10" />
-      </Link>
-      <div>
-        <h3 className="text-2xl mb-4">{title}</h3>
-
-        <p className="line-clamp-3 text-sm leading-6 text-gray-600 max-w-[70ch]">{excerpt}</p>
-      </div>
-      <div className="flex items-center justify-between mt-6 pt-4 border-t border-gray-100">
-        {author && author.firstName && author.lastName && (
-          <div className="flex items-center">
-            <Avatar person={author} small={true} />
-          </div>
-        )}
-        <time className="text-gray-500 text-xs" dateTime={date}>
-          <DateComponent dateString={date} />
-        </time>
-      </div>
+      <p className="text-sm text-forest/50">
+        <DateComponent dateString={date} />
+      </p>
+      <h3 className="mt-3 text-2xl font-bold text-forest">
+        <Link href={`/blog/${slug}`} className="after:absolute after:inset-0">
+          {title}
+        </Link>
+      </h3>
+      {excerpt && (
+        <p className="mt-3 line-clamp-3 flex-1 leading-relaxed text-forest/70">{excerpt}</p>
+      )}
+      <span className="mt-6 inline-flex items-center gap-2 font-semibold text-brand-dark">
+        Read article
+        <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
+      </span>
     </article>
   )
 }
 
-const Posts = ({
-  children,
-  heading,
-  subHeading,
-}: {
-  children: React.ReactNode
-  heading?: string
-  subHeading?: string
-}) => (
-  <div className="w-full flex justify-center">
-    <div className="w-full max-w-4xl px-4">
-      {heading && <h2 className="text-3xl text-gray-900 sm:text-4xl lg:text-5xl">{heading}</h2>}
-
-      {subHeading && <p className="mt-2 text-lg leading-8 text-gray-600">{subHeading}</p>}
-
-      <div className="pt-6 space-y-6">{children}</div>
-    </div>
-  </div>
-)
-
-export const MorePosts = async ({skip, limit}: {skip: string; limit: number}) => {
-  const {data} = await sanityFetch({
-    query: morePostsQuery,
-    params: {skip, limit},
-  })
-
-  if (!data || data.length === 0) {
-    return null
-  }
-
-  // Sort by date descending
-  data.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-
+function PostGrid({posts}: {posts: Post[]}) {
   return (
-    <Posts heading={`Recent Blog Posts (${data.length})`}>
-      {data.map((post: AllPostsQueryResult[number]) => (
-        <Post key={post._id} post={post} />
+    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post, i) => (
+        <PostCard key={post._id} post={post} index={i} />
       ))}
-    </Posts>
+    </div>
   )
 }
 
-export const AllPosts = async () => {
-  const {data} = await sanityFetch({query: allPostsQuery})
-
-  if (!data || data.length === 0) {
-    return <OnBoarding />
-  }
-
-  // Sort by date descending
-  data.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-
+export async function MorePosts({skip, limit}: {skip: string; limit: number}) {
+  const {data} = await sanityFetch({query: morePostsQuery, params: {skip, limit}})
+  if (!data?.length) return null
   return (
-    <Posts heading="Recent Blog Posts" subHeading={`Explore Medfield Junk's Blog Posts!`}>
-      {data.map((post: AllPostsQueryResult[number]) => (
-        <Post key={post._id} post={post} />
-      ))}
-    </Posts>
+    <>
+      <h2 className="mb-8 text-3xl font-bold text-forest">More from the blog</h2>
+      <PostGrid posts={data} />
+    </>
   )
+}
+
+export async function AllPosts() {
+  const {data} = await sanityFetch({query: allPostsQuery})
+  if (!data?.length) {
+    return (
+      <p className="rounded-3xl bg-white p-10 text-center text-forest/60 shadow-card">
+        New articles are on the way. Check back soon!
+      </p>
+    )
+  }
+  return <PostGrid posts={data} />
 }
