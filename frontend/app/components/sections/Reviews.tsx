@@ -59,7 +59,7 @@ function Row({items, reverse = false}: {items: readonly Review[]; reverse?: bool
 export default function Reviews() {
   const half = Math.ceil(reviews.length / 2)
   return (
-    <section className="overflow-hidden py-20 md:py-28" aria-labelledby="reviews-heading">
+    <section className="overflow-hidden py-14 sm:py-20 md:py-28" aria-labelledby="reviews-heading">
       <div className="container">
         <div data-reveal className="mx-auto max-w-2xl text-center">
           <p className="eyebrow">Reviews from your neighbors</p>

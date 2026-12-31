@@ -57,7 +57,7 @@ export default function PricingPage() {
         </div>
       </PageHeader>
 
-      <section className="container grid items-center gap-12 py-16 md:py-24 lg:grid-cols-2">
+      <section className="container grid items-center gap-12 py-12 sm:py-16 md:py-24 lg:grid-cols-2">
         <div className="grid gap-5">
           {principles.map((p, i) => (
             <div
@@ -91,7 +91,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section className="border-y border-forest/10 bg-sand/60 py-16 md:py-24">
+      <section className="border-y border-forest/10 bg-sand/60 py-12 sm:py-16 md:py-24">
         <div className="container">
           <SectionHeading eyebrow="Get your number" title="Three easy ways to get a quote" />
           <div className="mt-12 grid gap-5 md:grid-cols-3">
@@ -149,7 +149,7 @@ export default function PricingPage() {
       </section>
 
       {pricingFaqs.length > 0 && (
-        <section className="container max-w-3xl py-16 md:py-24">
+        <section className="container max-w-3xl py-12 sm:py-16 md:py-24">
           <SectionHeading eyebrow="Pricing FAQs" title="Common pricing questions" />
           <div data-reveal className="mt-10">
             <FaqList faqs={pricingFaqs} />

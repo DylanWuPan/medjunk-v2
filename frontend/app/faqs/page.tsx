@@ -33,7 +33,7 @@ export default function FAQsPage() {
         lead="Everything our customers usually ask before booking. Still curious? Just give us a call."
         crumbs={[{name: 'FAQs', path: '/faqs'}]}
       />
-      <section className="container max-w-3xl py-16 md:py-24">
+      <section className="container max-w-3xl py-12 sm:py-16 md:py-24">
         <div data-reveal>
           <FaqList faqs={faqs} />
         </div>

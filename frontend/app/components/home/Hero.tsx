@@ -12,7 +12,7 @@ const d = (ms: number) => ({'--d': `${ms}ms`}) as React.CSSProperties
 
 function SpinBadge() {
   return (
-    <div className="relative grid size-28 place-items-center rounded-full bg-forest text-white shadow-lift sm:size-32">
+    <div className="relative grid size-24 place-items-center rounded-full bg-forest text-white shadow-lift sm:size-32">
       <svg
         viewBox="0 0 100 100"
         className="animate-spin-slow absolute inset-0 size-full"
@@ -27,8 +27,8 @@ function SpinBadge() {
           </textPath>
         </text>
       </svg>
-      <span className="grid size-12 place-items-center rounded-full bg-brand">
-        <TruckIcon className="size-6" />
+      <span className="grid size-10 place-items-center rounded-full bg-brand sm:size-12">
+        <TruckIcon className="size-5 sm:size-6" />
       </span>
     </div>
   )
@@ -39,9 +39,9 @@ export default function Hero() {
     <section className="relative isolate -mt-16 overflow-hidden md:-mt-20">
       {/* Backdrop: soft blobs + dot grid */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <div className="animate-drift absolute -top-32 right-[8%] size-[34rem] rounded-full bg-brand/15 blur-3xl" />
+        <div className="animate-drift absolute -top-32 right-[8%] size-80 sm:size-[34rem] rounded-full bg-brand/15 blur-3xl" />
         <div
-          className="animate-drift absolute bottom-0 -left-40 size-[28rem] rounded-full bg-sun/25 blur-3xl"
+          className="animate-drift absolute bottom-0 -left-40 size-72 sm:size-[28rem] rounded-full bg-sun/25 blur-3xl"
           style={{animationDelay: '-6s'}}
         />
         <svg className="absolute inset-0 h-full w-full text-forest/[0.07]">
@@ -54,9 +54,9 @@ export default function Hero() {
         </svg>
       </div>
 
-      <div className="container grid gap-14 pt-28 pb-16 md:pt-36 lg:min-h-[min(100svh,58rem)] lg:grid-cols-12 lg:gap-8 lg:pb-24">
+      <div className="container grid gap-10 pt-24 pb-14 sm:gap-14 sm:pt-28 sm:pb-16 md:pt-36 lg:min-h-[min(100svh,58rem)] lg:grid-cols-12 lg:gap-8 lg:pb-24">
         {/* Left column: headline up top, actions anchored below */}
-        <div className="flex flex-col justify-between gap-12 lg:col-span-7 lg:py-6">
+        <div className="flex flex-col justify-between gap-6 sm:gap-12 lg:col-span-7 lg:py-6">
           <div>
             <p className="animate-rise inline-flex items-center gap-2.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-forest shadow-card">
               <span className="relative flex size-2.5">
@@ -67,7 +67,7 @@ export default function Hero() {
             </p>
 
             <h1
-              className="animate-rise mt-7 text-[2.75rem] leading-[1.02] font-extrabold text-forest sm:text-7xl xl:text-[5.25rem]"
+              className="animate-rise mt-5 text-[2.6rem] leading-[1.04] sm:mt-7 font-extrabold text-forest sm:text-7xl xl:text-[5.25rem]"
               style={d(80)}
             >
               Junk removal
@@ -79,18 +79,24 @@ export default function Hero() {
             </h1>
           </div>
 
-          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-8">
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6 sm:gap-y-8">
             <div className="animate-rise max-w-md" style={d(200)}>
-              <p className="text-lg leading-relaxed text-forest/75 md:text-xl">
+              <p className="text-[1.05rem] leading-relaxed text-forest/75 sm:text-lg md:text-xl">
                 Friendly, upfront-priced hauling by your Medfield neighbors. We lift, load, sweep
                 up, and donate what we can.
               </p>
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                <Link href="/free-quote" className="btn btn-primary group px-7 py-4 text-lg">
+              <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row">
+                <Link
+                  href="/free-quote"
+                  className="btn btn-primary group px-7 py-3.5 text-base sm:py-4 sm:text-lg"
+                >
                   Get a Free Quote
                   <ArrowRightIcon className="size-5 transition-transform duration-500 ease-smooth group-hover:translate-x-1" />
                 </Link>
-                <a href={telHref} className="btn btn-light px-7 py-4 text-lg">
+                <a
+                  href={telHref}
+                  className="btn btn-light px-7 py-3.5 text-base sm:py-4 sm:text-lg"
+                >
                   <PhoneIcon className="size-5" /> {business.phoneDisplay}
                 </a>
               </div>
@@ -130,9 +136,9 @@ export default function Hero() {
         </div>
 
         {/* Right column: arched photo window */}
-        <div className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
+        <div className="relative mx-auto w-full max-w-sm sm:max-w-md lg:col-span-5 lg:max-w-none">
           <TiltWindow className="h-full">
-            <div className="animate-window relative aspect-[4/5] h-full overflow-hidden rounded-t-[999px] rounded-b-[2.5rem] bg-forest shadow-lift ring-8 ring-white lg:aspect-auto lg:min-h-[34rem]">
+            <div className="animate-window relative aspect-[1/1] h-full overflow-hidden rounded-t-[999px] rounded-b-[2.5rem] bg-forest shadow-lift ring-[6px] ring-white sm:aspect-[4/5] sm:ring-8 lg:aspect-auto lg:min-h-[34rem]">
               <Image
                 src={heroImg}
                 alt="Medfield Junk crew member standing beside the company dump truck"
@@ -148,7 +154,7 @@ export default function Hero() {
           </TiltWindow>
 
           <div
-            className="animate-pop absolute -right-2 -bottom-8 z-10 sm:-right-6 lg:-right-3 2xl:-right-8"
+            className="animate-pop absolute -right-1 -bottom-6 z-10 sm:-right-6 sm:-bottom-8 lg:-right-3 2xl:-right-8"
             style={d(1500)}
           >
             <SpinBadge />

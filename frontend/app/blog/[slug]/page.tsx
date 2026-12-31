@@ -164,7 +164,7 @@ export default async function PostPage(props: Props) {
         </div>
       </article>
       <section className="border-t border-forest/10 bg-sand/60">
-        <div className="container py-16 md:py-24">
+        <div className="container py-12 sm:py-16 md:py-24">
           <Suspense>
             <MorePosts skip={post._id} limit={3} />
           </Suspense>

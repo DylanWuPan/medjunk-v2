@@ -49,7 +49,7 @@ export default function WhatWeRemovePage() {
         </ul>
       </PageHeader>
 
-      <div className="container space-y-20 py-16 md:space-y-28 md:py-24">
+      <div className="container space-y-20 py-12 sm:py-16 md:space-y-28 md:py-24">
         {services.map((s, i) => {
           const flip = i % 2 === 1
           return (

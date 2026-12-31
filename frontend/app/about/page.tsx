@@ -85,7 +85,7 @@ export default function AboutPage() {
       />
 
       {/* Timeline */}
-      <section className="container py-16 md:py-24">
+      <section className="container py-12 sm:py-16 md:py-24">
         <SectionHeading eyebrow="Our journey" title="How we got here" />
         <ol className="relative mt-14 grid gap-8 md:grid-cols-3">
           {timeline.map((t, i) => (
@@ -111,7 +111,7 @@ export default function AboutPage() {
       </section>
 
       {/* Story */}
-      <section className="border-y border-forest/10 bg-sand/60 py-16 md:py-24">
+      <section className="border-y border-forest/10 bg-sand/60 py-12 sm:py-16 md:py-24">
         <div className="container grid items-start gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
           <div
             data-reveal="left"
@@ -182,7 +182,7 @@ export default function AboutPage() {
       </section>
 
       {/* Values */}
-      <section className="container py-16 md:py-24">
+      <section className="container py-12 sm:py-16 md:py-24">
         <SectionHeading eyebrow="What drives us" title="Our values" />
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {values.map((v, i) => (

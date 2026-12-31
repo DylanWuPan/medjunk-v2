@@ -76,10 +76,10 @@ export default async function HomePage() {
                 key={stat.label}
                 data-reveal
                 style={d(i * 90)}
-                className="flex flex-col-reverse px-4 py-8 md:py-10"
+                className="flex flex-col-reverse px-4 py-6 sm:py-8 md:py-10"
               >
                 <dt className="mt-1 text-sm text-white/60">{stat.label}</dt>
-                <dd className="font-display text-4xl font-bold text-white md:text-5xl">
+                <dd className="font-display text-3xl font-bold text-white sm:text-4xl md:text-5xl">
                   {stat.value}
                 </dd>
               </div>
@@ -89,7 +89,7 @@ export default async function HomePage() {
       </section>
 
       {/* ───────────── Services ───────────── */}
-      <section className="container py-20 md:py-28">
+      <section className="container py-14 sm:py-20 md:py-28">
         <SectionHeading
           eyebrow="What we haul"
           title="If it’s junk, we take it"
@@ -106,7 +106,7 @@ export default async function HomePage() {
       </section>
 
       {/* ───────────── How it works ───────────── */}
-      <section className="border-y border-forest/10 bg-sand/60 py-20 md:py-28">
+      <section className="border-y border-forest/10 bg-sand/60 py-14 sm:py-20 md:py-28">
         <div className="container">
           <SectionHeading
             eyebrow="How it works"
@@ -128,7 +128,7 @@ export default async function HomePage() {
       </section>
 
       {/* ───────────── Local story ───────────── */}
-      <section className="container grid items-center gap-12 py-20 md:py-28 lg:grid-cols-2 lg:gap-16">
+      <section className="container grid items-center gap-12 py-14 sm:py-20 md:py-28 lg:grid-cols-2 lg:gap-16">
         <div data-reveal="left" className="relative mx-auto w-full max-w-md lg:max-w-none">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-white shadow-lift">
             <Image
@@ -228,7 +228,7 @@ export default async function HomePage() {
       {towns.length > 0 && (
         <section
           id="service-areas"
-          className="scroll-mt-24 border-y border-forest/10 bg-sand/60 py-20 md:py-28"
+          className="scroll-mt-24 border-y border-forest/10 bg-sand/60 py-14 sm:py-20 md:py-28"
         >
           <div className="container">
             <SectionHeading
@@ -244,7 +244,7 @@ export default async function HomePage() {
       )}
 
       {/* ───────────── FAQ ───────────── */}
-      <section className="container grid items-center gap-12 py-20 md:py-28 lg:grid-cols-[1fr_1.4fr]">
+      <section className="container grid items-center gap-12 py-14 sm:py-20 md:py-28 lg:grid-cols-[1fr_1.4fr]">
         <div data-reveal>
           <p className="eyebrow">Good questions</p>
           <h2 className="mt-3 text-3xl font-bold text-forest sm:text-4xl lg:text-5xl">

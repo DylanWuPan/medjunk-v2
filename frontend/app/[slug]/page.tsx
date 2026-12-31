@@ -86,7 +86,7 @@ export default async function Page(props: Props) {
         </div>
       </PageHeader>
 
-      <section className="container grid gap-12 py-16 md:py-24 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+      <section className="container grid gap-12 py-12 sm:py-16 md:py-24 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
         <div data-reveal>
           <PageBuilderPage page={page} />
         </div>
@@ -129,7 +129,7 @@ export default async function Page(props: Props) {
         </aside>
       </section>
 
-      <section className="border-y border-forest/10 bg-sand/60 py-16 md:py-24">
+      <section className="border-y border-forest/10 bg-sand/60 py-12 sm:py-16 md:py-24">
         <div className="container">
           <SectionHeading
             eyebrow="What we haul"
@@ -141,7 +141,7 @@ export default async function Page(props: Props) {
         </div>
       </section>
 
-      <section className="container py-16 md:py-24">
+      <section className="container py-12 sm:py-16 md:py-24">
         <SectionHeading eyebrow="How it works" title="Booking takes two minutes" />
         <div className="mt-14">
           <HowItWorks />
@@ -151,7 +151,7 @@ export default async function Page(props: Props) {
       <Reviews />
 
       {towns.length > 1 && (
-        <section className="border-t border-forest/10 bg-sand/60 py-16 md:py-24">
+        <section className="border-t border-forest/10 bg-sand/60 py-12 sm:py-16 md:py-24">
           <div className="container">
             <SectionHeading
               eyebrow="Nearby"

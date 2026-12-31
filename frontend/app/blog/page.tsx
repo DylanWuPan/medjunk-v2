@@ -19,7 +19,7 @@ export default async function BlogPage() {
         lead="Practical advice for decluttering, cleanouts, and getting rid of stuff responsibly in Massachusetts."
         crumbs={[{name: 'Blog', path: '/blog'}]}
       />
-      <section className="container py-16 md:py-24">
+      <section className="container py-12 sm:py-16 md:py-24">
         <AllPosts />
       </section>
       <CtaBand />

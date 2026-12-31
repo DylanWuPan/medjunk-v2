@@ -21,7 +21,7 @@ export default function PageHeader({
     <section className="relative -mt-16 overflow-hidden border-b border-forest/10 bg-sand/60 pt-16 md:-mt-20 md:pt-20">
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <div className="pointer-events-none absolute -top-24 -right-24 size-96 rounded-full bg-brand/10 blur-3xl" />
-      <div className="container relative py-14 md:py-20">
+      <div className="container relative py-10 sm:py-14 md:py-20">
         <nav aria-label="Breadcrumb" className="animate-rise text-sm text-forest/60">
           <ol className="flex flex-wrap items-center gap-1.5">
             <li>

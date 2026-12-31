@@ -75,12 +75,18 @@ export default async function RootLayout({children}: {children: React.ReactNode}
   const {isEnabled: isDraftMode} = await draftMode()
 
   return (
-    <html lang="en" className={`${inter.variable} ${bricolage.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`overflow-x-clip ${inter.variable} ${bricolage.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <link rel="preload" href="/images/logo.jpg" as="image" />
         <script dangerouslySetInnerHTML={{__html: loaderSkipScript}} />
       </head>
-      <body className="font-sans">
+      {/* overflow-x-clip stops sideways scroll on phones (e.g. slide-in reveals); `clip`, not
+          `hidden`, so the sticky header still sticks. */}
+      <body className="overflow-x-clip font-sans">
         <Loader />
         <a
           href="#main-content"

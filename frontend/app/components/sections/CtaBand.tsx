@@ -11,7 +11,7 @@ export default function CtaBand({
   lead?: string
 }) {
   return (
-    <section className="container py-16 md:py-24">
+    <section className="container py-12 sm:py-16 md:py-24">
       <div
         data-reveal="scale"
         className="relative overflow-hidden rounded-[2rem] bg-brand px-6 py-14 text-center text-white sm:px-12 md:py-20"

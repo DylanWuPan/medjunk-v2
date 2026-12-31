@@ -43,7 +43,7 @@ export default function ContactPage() {
         lead="Reach out however you like. We usually reply within 24 hours."
         crumbs={[{name: 'Contact', path: '/contact'}]}
       />
-      <section className="container grid gap-10 py-16 md:py-24 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+      <section className="container grid gap-10 py-12 sm:py-16 md:py-24 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
         <div className="space-y-4">
           {methods.map((m, i) => {
             const Inner = (
